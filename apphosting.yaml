@@ -15,10 +15,10 @@ runConfig:
 
 env:
   - variable: NEXT_PUBLIC_APP_NAME
-    value: "Appizer Firebase Starter"
+    value: "Appizer Firebase Starter Kit"
 
   - variable: NEXT_PUBLIC_APP_DESCRIPTION
-    value: "Next.js + Firebase starter with optional Appizer integration"
+    value: "Launch faster with Next.js, Firebase, and Appizer already wired in."
 
   - variable: NEXT_PUBLIC_APP_URL
     value: https://YOUR_DOMAIN

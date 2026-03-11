@@ -29,10 +29,10 @@ export default function DashboardPage() {
     <div className="max-w-5xl mx-auto px-6 py-12 space-y-6">
       <div className="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Welcome to your Appizer-ready Firebase starter
+          Welcome to the Appizer Firebase Starter Kit
         </h1>
         <p className="text-gray-600 mb-6">
-          Signed in as {user?.email}. Firebase handles auth and data; Appizer is pre-wired for event tracking, user sync, analytics workflows, audience creation, and notification scaffolding.
+          Signed in as {user?.email}. Firebase handles auth and core app infrastructure, while Appizer is pre-wired for event tracking, user sync, analytics workflows, audience creation, and notification scaffolding.
         </p>
 
         <div className="grid gap-4 md:grid-cols-2">

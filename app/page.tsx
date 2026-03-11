@@ -39,14 +39,22 @@ function HomePageContent() {
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4">
       <div className="max-w-md w-full text-center space-y-8">
-        {/* App Name */}
-        <div className="space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold text-black tracking-tight">
-            {appName}
-          </h1>
-          <p className="text-gray-600">
-            {appDescription}
-          </p>
+        <div className="space-y-4">
+          <div className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1 text-xs font-medium text-gray-600">
+            Next.js + Firebase + Appizer
+          </div>
+
+          <div className="space-y-2">
+            <h1 className="text-3xl md:text-4xl font-bold text-black tracking-tight">
+              {appName}
+            </h1>
+            <p className="text-gray-600">
+              {appDescription}
+            </p>
+            <p className="text-sm text-gray-500 max-w-sm mx-auto">
+              A clean starter for builders who want auth, data, analytics, and re-engagement foundations in place from day one.
+            </p>
+          </div>
         </div>
 
         {/* Google Sign-In Button */}
@@ -83,8 +91,23 @@ function HomePageContent() {
           </p>
         )}
 
+        <div className="grid grid-cols-1 gap-3 text-left text-xs text-gray-500 sm:grid-cols-3">
+          <div className="rounded-lg border border-gray-200 p-3">
+            <p className="font-medium text-gray-800">Auth + data</p>
+            <p className="mt-1">Firebase Auth, Firestore, Storage, and Functions are already scaffolded.</p>
+          </div>
+          <div className="rounded-lg border border-gray-200 p-3">
+            <p className="font-medium text-gray-800">Appizer-ready</p>
+            <p className="mt-1">Page views, event tracking, audiences, and notifications are wired in by default.</p>
+          </div>
+          <div className="rounded-lg border border-gray-200 p-3">
+            <p className="font-medium text-gray-800">Removable by design</p>
+            <p className="mt-1">Keep Appizer on, or disable it cleanly without rewriting the whole starter.</p>
+          </div>
+        </div>
+
         {/* Footer */}
-        <p className="text-xs text-gray-400 pt-8">
+        <p className="text-xs text-gray-400 pt-4">
           Powered by Next.js, Firebase{appizerEnabled ? " & Appizer" : ""}
         </p>
       </div>

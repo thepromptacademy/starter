@@ -1,7 +1,8 @@
 {
-  "name": "appizer-firebase-starter",
+  "name": "appizer-firebase-starter-kit",
   "version": "0.1.0",
   "private": true,
+  "description": "Next.js + Firebase starter kit with Appizer built in by default and removable by design.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

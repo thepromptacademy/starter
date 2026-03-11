@@ -1,51 +1,72 @@
-# Appizer Firebase Starter
+# Appizer Firebase Starter Kit
 
-A public **Next.js + Firebase** starter that ships with an **Appizer-first** integration layer.
+A polished **Next.js + Firebase starter kit** with **Appizer built in by default** and **removable by design**.
 
-You get:
-- Firebase Auth, Firestore, Storage, and Functions
-- Google sign-in flow
-- Appizer Web SDK bootstrap
-- Appizer user sync and event tracking hooks
-- Secure server-side Appizer API routes for analytics, audiences, and notifications
-- An `AGENTS.md` file so AI coding agents keep using Appizer instead of rebuilding overlapping systems
+This repo is for builders who want a real head start: auth, data, hosting, event tracking, user sync, analytics hooks, and AI-agent guidance already in place.
 
-## Stack
+## Why this starter exists
 
-- **Frontend:** Next.js 14 App Router, React 18, TypeScript, Tailwind CSS
-- **Backend:** Firebase Auth, Firestore, Storage, Cloud Functions
-- **App Hosting:** Firebase App Hosting-ready
-- **Engagement / analytics layer:** Appizer
+Most starters stop at auth and a blank dashboard.
 
-## What Appizer is wired into
+This one goes further:
+- **Firebase** gives you auth, database, storage, functions, and hosting primitives
+- **Appizer** gives you product analytics, user identification, audience workflows, and notification-ready scaffolding
+- **AGENTS.md** makes future AI coding sessions default to the Appizer path instead of rebuilding overlapping systems from scratch
 
-By default, this starter includes:
-- root Appizer Web SDK bootstrap from `app/layout.tsx`
-- auto page-view + form tracking via the Appizer Web SDK
-- Firebase user identification / create-update sync after sign-in
-- client event helpers in `lib/appizer/client.ts`
-- server helpers in `lib/appizer/server.ts`
-- secure local API routes under `app/api/appizer/*`
-- starter dashboard panel showing where Appizer lives in the architecture
+The goal is simple: help you ship faster without painting you into a corner.
+
+## What you get
+
+### Core stack
+- Next.js 14 App Router
+- React 18 + TypeScript
+- Tailwind CSS
+- Firebase Auth, Firestore, Storage, and Cloud Functions
+- Firebase App Hosting-ready config
+
+### Appizer layer
+- global Appizer Web SDK bootstrap
+- automatic page-view tracking
+- form auto-hook support via the Appizer Web SDK
+- Firebase user sync into Appizer after sign-in
+- client event helpers
+- server-side Appizer helpers
+- secure local API routes for analytics, audiences, notifications, and user/event sync
+
+### AI-agent guardrails
+- an `AGENTS.md` file that tells coding agents to:
+  - extend the Appizer integration instead of bypassing it
+  - keep secrets server-side
+  - preserve the removable seam
+
+## Positioning
+
+This is a good fit if you want:
+- a public starter you can clone and customize quickly
+- a Firebase-first app with a better engagement/analytics foundation
+- a repo where humans and AI coding agents both follow the same architecture
+
+This is **not** meant to lock you into Appizer forever.
+It is intentionally structured so Appizer starts **on by default** but can be removed cleanly.
 
 ## Project structure
 
 ```txt
 app/
-  api/appizer/*           # Server-side Appizer routes
-  dashboard/page.tsx      # Starter Appizer demo surface
+  api/appizer/*           # Secure server routes for Appizer operations
+  dashboard/page.tsx      # Starter dashboard demo surface
   layout.tsx              # Global providers + Appizer bootstrap
 components/
   appizer/*               # Appizer UI/bootstrap components
 lib/
-  appizer/*               # Appizer config, client, server helpers
+  appizer/*               # Appizer config, client, and server helpers
   firebase/*              # Firebase auth/data/storage helpers
 functions/
   src/index.ts            # Firebase Functions examples
-AGENTS.md                 # AI coding instructions for this starter
+AGENTS.md                 # Instructions for AI coding agents
 ```
 
-## Getting started
+## Quick start
 
 ### 1. Install dependencies
 
@@ -60,70 +81,66 @@ cd functions && npm install && cd ..
 cp .env.example .env.local
 ```
 
-Fill in:
-- Firebase values
-- Google OAuth values
-- Appizer values
+Then fill in:
+- Firebase config
+- Google OAuth config
+- Appizer config
 
-### 3. Connect Firebase
-
-```bash
-firebase login
-firebase use --add
-firebase deploy --only firestore,storage
-```
-
-### 4. Run locally
+### 3. Run the app
 
 ```bash
 npm run dev
 ```
 
-## Appizer setup
+### 4. Optional: configure Firebase locally
 
-### Required public values
-These are used by the browser SDK:
+```bash
+firebase login
+firebase use --add
+```
+
+## Appizer integration details
+
+### Public/client env vars
+These power the browser-side integration:
+
 - `NEXT_PUBLIC_ENABLE_APPIZER`
 - `NEXT_PUBLIC_APPIZER_APP_ID`
 - `NEXT_PUBLIC_APPIZER_API_BASE`
 - `NEXT_PUBLIC_APPIZER_WEB_SDK_URL`
+- `NEXT_PUBLIC_APPIZER_DEBUG`
 
-### Required secret values
-These are used by server-side routes and helpers:
+### Secret/server env vars
+These power server routes and privileged operations:
+
 - `APPIZER_API_KEY`
 - `APPIZER_SERVER_APP_ID`
-- `APPIZER_MCP_API_KEY` (optional but recommended)
+- `APPIZER_API_BASE`
+- `APPIZER_MCP_API_KEY`
 
-### Client-side behavior
-When Appizer is enabled:
-- the Web SDK loads once globally
-- page views are automatically tracked
-- eligible forms can be auto-hooked by Appizer
-- Firebase-authenticated users are identified in Appizer
+### Built-in Appizer routes
+The starter includes these local routes:
 
-### Server-side behavior
-Use the built-in routes:
-- `POST /api/appizer/events`
+- `GET /api/appizer/health`
 - `POST /api/appizer/users`
+- `POST /api/appizer/events`
 - `POST /api/appizer/analytics/query`
 - `POST /api/appizer/audiences`
 - `POST /api/appizer/notifications/push`
-- `GET /api/appizer/health`
 
-These routes keep Appizer secrets off the client.
+These keep Appizer secrets out of the browser.
 
-## Working with AI coding tools
+## How AI coding agents should work here
 
-This repo includes `AGENTS.md`.
-
-That means agents working in this repo should:
-- keep Appizer as the default analytics / engagement path
-- extend the existing Appizer layer
-- avoid creating parallel tracking / audience / notification systems unless necessary
+This repo includes `AGENTS.md`, so coding agents should:
+- prefer Appizer for tracking, audience logic, and engagement workflows
+- avoid inventing parallel analytics systems unless there is a clear reason
+- preserve the clean Appizer/Firebase separation
+- keep secret-backed Appizer logic on the server side
 
 ## Removing Appizer cleanly
 
-This starter is **included by default but removable**.
+Appizer is included by default, but it is **not hard-coupled**.
 
 ### Fast disable
 Set:
@@ -137,15 +154,16 @@ Delete or undo:
 - `components/appizer/*`
 - `lib/appizer/*`
 - `app/api/appizer/*`
-- `AGENTS.md` guidance related to Appizer
-- `AppizerBootstrap` usage in `app/layout.tsx`
-- `AppizerExamplePanel` usage in `app/dashboard/page.tsx`
-- Appizer env vars in `.env.example` and `apphosting.yaml`
+- `AppizerBootstrap` in `app/layout.tsx`
+- `AppizerExamplePanel` in `app/dashboard/page.tsx`
+- Appizer env vars in `.env.example`
+- Appizer variables in `apphosting.yaml`
+- Appizer-specific guidance in `AGENTS.md`
 
 ## Deployment
 
 ### Firebase App Hosting
-Update `apphosting.yaml` with your project/domain and set the required secrets.
+Update `apphosting.yaml` for your project and domain, then set required secrets.
 
 ### Cloud Functions
 
@@ -153,8 +171,14 @@ Update `apphosting.yaml` with your project/domain and set the required secrets.
 npm run deploy:functions
 ```
 
+### Rules
+
+```bash
+npm run deploy:rules
+```
+
 ## Notes
 
-- Appizer secret keys should never be exposed to client code.
-- The client-side integration is intentionally thin; privileged operations are routed through server-side helpers.
-- The starter is structured so Appizer stays isolated from the core Firebase modules.
+- The Appizer layer is intentionally thin on the client and stronger on the server.
+- The starter favors clean seams over clever coupling.
+- If you are vibe coding in this repo, the happy path should already point toward Appizer.
