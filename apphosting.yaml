@@ -1,0 +1,75 @@
+# ============================================
+# FIREBASE APP HOSTING CONFIGURATION
+# ============================================
+# 1. Replace YOUR_PROJECT_ID / YOUR_DOMAIN
+# 2. Set secrets with: firebase apphosting:secrets:set SECRET_NAME
+# 3. If you want a Firebase-only build, set NEXT_PUBLIC_ENABLE_APPIZER=false
+# ============================================
+
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  cpu: 1
+  memoryMiB: 512
+  concurrency: 80
+
+env:
+  - variable: NEXT_PUBLIC_APP_NAME
+    value: "Appizer Firebase Starter"
+
+  - variable: NEXT_PUBLIC_APP_DESCRIPTION
+    value: "Next.js + Firebase starter with optional Appizer integration"
+
+  - variable: NEXT_PUBLIC_APP_URL
+    value: https://YOUR_DOMAIN
+
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: YOUR_PROJECT_ID
+
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: YOUR_PROJECT_ID.firebaseapp.com
+
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: YOUR_PROJECT_ID.firebasestorage.app
+
+  - variable: GOOGLE_CLOUD_PROJECT
+    value: YOUR_PROJECT_ID
+
+  - variable: NEXT_PUBLIC_ENABLE_APPIZER
+    value: "true"
+
+  - variable: NEXT_PUBLIC_APPIZER_API_BASE
+    value: https://api.appizer.com
+
+  - variable: NEXT_PUBLIC_APPIZER_WEB_SDK_URL
+    value: https://cdn.appizer.com/js/appizer-web.js
+
+  - variable: NEXT_PUBLIC_APPIZER_DEBUG
+    value: "false"
+
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    secret: NEXT_PUBLIC_FIREBASE_API_KEY
+
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    secret: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    secret: NEXT_PUBLIC_FIREBASE_APP_ID
+
+  - variable: GOOGLE_CLIENT_ID
+    secret: GOOGLE_CLIENT_ID
+
+  - variable: GOOGLE_CLIENT_SECRET
+    secret: GOOGLE_CLIENT_SECRET
+
+  - variable: NEXT_PUBLIC_APPIZER_APP_ID
+    secret: NEXT_PUBLIC_APPIZER_APP_ID
+
+  - variable: APPIZER_API_KEY
+    secret: APPIZER_API_KEY
+
+  - variable: APPIZER_SERVER_APP_ID
+    secret: APPIZER_SERVER_APP_ID
+
+  - variable: APPIZER_MCP_API_KEY
+    secret: APPIZER_MCP_API_KEY
