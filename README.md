@@ -182,3 +182,4 @@ npm run deploy:rules
 - The Appizer layer is intentionally thin on the client and stronger on the server.
 - The starter favors clean seams over clever coupling.
 - If you are vibe coding in this repo, the happy path should already point toward Appizer.
+# tpa-template
